@@ -6,14 +6,14 @@
 #include "value.h"
 
 
-static Value *expect_operands(Value *expr, int expected) {
+static Value *expect_n_operands(Value *expr, int n) {
     Value *operands = cdr(expr);
     int count = length(operands);
 
-    if (count == expected)
+    if (count == n)
         return operands;
 
-    error(expr->span, "expected %d operands, got %d", expected, count);
+    error(expr->span, "expected %d operands, got %d", n, count);
 }
 
 static double expect_number(Value *argument, Value *operand) {
@@ -33,7 +33,7 @@ static Value *expect_cons(Value *argument, Value *operand) {
 
 #define BUILTIN_ARITHMETIC(name, operator)                                  \
     static Value *builtin_##name(Value *arguments, Value *call_expr) {      \
-        Value *operands = expect_operands(call_expr, 2);                    \
+        Value *operands = expect_n_operands(call_expr, 2);                  \
                                                                             \
         double result = expect_number(first(arguments), first(operands))    \
                operator expect_number(second(arguments), second(operands)); \
@@ -49,7 +49,7 @@ BUILTIN_ARITHMETIC(divide, /);
 
 #define BUILTIN_COMPARISON(name, operator)                                \
     static Value *builtin_##name(Value *arguments, Value *call_expr) {    \
-        Value *operands = expect_operands(call_expr, 2);                  \
+        Value *operands = expect_n_operands(call_expr, 2);                \
                                                                           \
         bool result = expect_number(first(arguments), first(operands))    \
              operator expect_number(second(arguments), second(operands)); \
@@ -66,7 +66,7 @@ BUILTIN_COMPARISON(greater_or_equal, >=);
 
 #define BUILTIN_TYPE_PREDICATE(name, value_type)                            \
     static Value *builtin_##name(Value *arguments, Value *call_expr) {      \
-        expect_operands(call_expr, 1);                                      \
+        expect_n_operands(call_expr, 1);                                    \
                                                                             \
         return make_boolean(first(arguments)->type == value_type, NO_SPAN); \
     }
@@ -78,7 +78,7 @@ BUILTIN_TYPE_PREDICATE(is_pair, VALUE_CONS);
 BUILTIN_TYPE_PREDICATE(is_null, VALUE_NIL);
 
 static Value *builtin_is_procedure(Value *arguments, Value *call_expr) {
-    expect_operands(call_expr, 1);
+    expect_n_operands(call_expr, 1);
 
     bool is_procedure = first(arguments)->type == VALUE_CLOSURE
                      || first(arguments)->type == VALUE_BUILTIN;
@@ -88,7 +88,7 @@ static Value *builtin_is_procedure(Value *arguments, Value *call_expr) {
 
 
 static Value *builtin_display(Value *arguments, Value *call_expr) {
-    expect_operands(call_expr, 1);
+    expect_n_operands(call_expr, 1);
     print_value(first(arguments));
 
     return nil(NO_SPAN);
@@ -97,26 +97,26 @@ static Value *builtin_display(Value *arguments, Value *call_expr) {
 static Value *builtin_newline(Value *arguments, Value *call_expr) {
     (void) arguments;
 
-    expect_operands(call_expr, 0);
+    expect_n_operands(call_expr, 0);
     printf("\n");
 
     return nil(NO_SPAN);
 }
 
 static Value *builtin_car(Value *arguments, Value *call_expr) {
-    Value *operands = expect_operands(call_expr, 1);
+    Value *operands = expect_n_operands(call_expr, 1);
 
     return car(expect_cons(first(arguments), first(operands)));
 }
 
 static Value *builtin_cdr(Value *arguments, Value *call_expr) {
-    Value *operands = expect_operands(call_expr, 1);
+    Value *operands = expect_n_operands(call_expr, 1);
 
     return cdr(expect_cons(first(arguments), first(operands)));
 }
 
 static Value *builtin_cons(Value *arguments, Value *call_expr) {
-    expect_operands(call_expr, 2);
+    expect_n_operands(call_expr, 2);
 
     return cons(first(arguments), second(arguments), NO_SPAN);
 }
