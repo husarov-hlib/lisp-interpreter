@@ -51,6 +51,7 @@ Value *cdr(Value *value);
 Value *first(Value *list);
 Value *second(Value *list);
 Value *third(Value *list);
+Value *rest(Value *list);
 int length(Value *list);
 
 bool is_cons(Value *value);

@@ -82,6 +82,10 @@ Value *third(Value *list) {
     return car(cdr(cdr(list)));
 }
 
+Value *rest(Value *list) {
+    return cdr(list);
+}
+
 int length(Value *list) {
     if (is_nil(list))
         return 0;
