@@ -36,11 +36,15 @@ static Value *expect_symbol(Value *expr) {
     error(expr->span, "expected a symbol");
 }
 
-static Value *expect_list(Value *expr) {
-    if (is_nil(expr) || is_cons(expr))
+static Value *expect_list_of_symbols(Value *expr) {
+    Value *tail = expr;
+    for (; is_cons(tail); tail = cdr(tail))
+        expect_symbol(car(tail));
+
+    if (is_nil(tail))
         return expr;
 
-    error(expr->span, "expected a list");
+    error(expr->span, "expected a list of symbols");
 }
 
 
@@ -65,11 +69,9 @@ static Value *eval_define(Value *expr, Env *env) {
 
 static Value *eval_lambda(Value *expr, Env *env) {
     Value *operands = expect_at_least_n_operands(expr, 2);
-    Value *parameters = expect_list(car(operands));
-    Value *body = cdr(operands);
 
-    for (Value *rest = parameters; !is_nil(rest); rest = cdr(rest))
-        expect_symbol(car(rest));
+    Value *parameters = expect_list_of_symbols(first(operands));
+    Value *body = rest(operands);
 
     return make_closure(env, parameters, body);
 }
