@@ -5,9 +5,9 @@
 
 #include "span.h"
 
-extern char *source;
+extern const char *source;
 
-noreturn void error(Span span, char *format, ...)
+noreturn void error(Span span, const char *format, ...)
     __attribute__((format(printf, 2, 3)));
 
 #endif

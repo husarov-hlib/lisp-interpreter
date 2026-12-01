@@ -8,11 +8,11 @@ static const char WHITESPACE[] = " \t\r\n";
 static const char DELIMITERS[] = " \t\r\n()";
 
 
-static char *skip_whitespace(char *cursor) {
+static const char *skip_whitespace(const char *cursor) {
     return cursor + strspn(cursor, WHITESPACE);
 }
 
-static Token scan_atom(char *cursor) {
+static Token scan_atom(const char *cursor) {
     Span atom = {
         .start = cursor,
         .length = strcspn(cursor, DELIMITERS)
@@ -23,7 +23,7 @@ static Token scan_atom(char *cursor) {
     return (Token) {TOKEN_ATOM, atom};
 }
 
-Token scan_token(char *cursor) {
+Token scan_token(const char *cursor) {
     cursor = skip_whitespace(cursor);
 
     switch (*cursor) {

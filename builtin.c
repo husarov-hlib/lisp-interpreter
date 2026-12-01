@@ -128,7 +128,7 @@ static Value *builtin_list(Value *arguments, Value *call_expr) {
 }
 
 
-static void define_builtin(Env *env, char *name, Builtin *builtin) {
+static void define_builtin(Env *env, const char *name, Builtin *builtin) {
     env_define(env, make_symbol(span_from_string(name)), make_builtin(builtin));
 }
 

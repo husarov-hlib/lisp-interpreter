@@ -8,7 +8,7 @@
 
 
 typedef struct {
-    char *cursor;
+    const char *cursor;
 } Parser;
 
 
@@ -89,7 +89,7 @@ static Value *parse_many_values(Parser *parser) {
     return cons(value, rest, span_cover(value->span, rest->span));
 }
 
-Value *parse_program(char *source) {
+Value *parse_program(const char *source) {
     Parser parser = {.cursor = source};
 
     Value *program = parse_many_values(&parser);

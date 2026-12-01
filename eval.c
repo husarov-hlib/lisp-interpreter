@@ -5,7 +5,7 @@
 #include "value.h"
 
 
-static bool is_keyword(Value *value, char *keyword) {
+static bool is_keyword(Value *value, const char *keyword) {
     return value->type == VALUE_SYMBOL && span_equals_string(value->span, keyword);
 }
 

@@ -3,6 +3,6 @@
 
 #include "value.h"
 
-Value *parse_program(char *source);
+Value *parse_program(const char *source);
 
 #endif
