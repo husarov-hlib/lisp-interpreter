@@ -13,21 +13,21 @@ static Value *expect_n_operands(Value *expr, int n) {
     if (count == n)
         return operands;
 
-    error(expr->span, "expected %d operands, got %d", n, count);
+    error_at(expr->span, "expected %d operands, got %d", n, count);
 }
 
 static double expect_number(Value *argument, Value *operand) {
     if (argument->type == VALUE_NUMBER)
         return argument->number;
 
-    error(operand->span, "expected a number");
+    error_at(operand->span, "expected a number");
 }
 
 static Value *expect_cons(Value *argument, Value *operand) {
     if (argument->type == VALUE_CONS)
         return argument;
 
-    error(operand->span, "expected a cons");
+    error_at(operand->span, "expected a cons");
 }
 
 

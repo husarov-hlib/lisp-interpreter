@@ -33,7 +33,7 @@ static void print_repeated(char c, int count) {
         putc(c, stderr);
 }
 
-noreturn void error(Span span, const char *format, ...) {
+noreturn void error_at(Span span, const char *format, ...) {
     va_list arguments;
 
     va_start(arguments, format);

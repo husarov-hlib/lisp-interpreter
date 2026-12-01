@@ -30,7 +30,7 @@ static Token expect_token(Parser *parser, TokenType expected) {
     Token token = next_token(parser);
 
     if (token.type != expected)
-        error(token.span, "unexpected token");
+        error_at(token.span, "unexpected token");
 
     return token;
 }

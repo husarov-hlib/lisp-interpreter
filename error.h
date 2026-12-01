@@ -7,7 +7,7 @@
 
 extern const char *source;
 
-noreturn void error(Span span, const char *format, ...)
+noreturn void error_at(Span span, const char *format, ...)
     __attribute__((format(printf, 2, 3)));
 
 #endif

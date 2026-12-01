@@ -16,7 +16,7 @@ static Value *expect_n_operands(Value *expr, int n) {
     if (count == n)
         return operands;
 
-    error(expr->span, "expected %d operands, got %d", n, count);
+    error_at(expr->span, "expected %d operands, got %d", n, count);
 }
 
 static Value *expect_at_least_n_operands(Value *expr, int n) {
@@ -26,14 +26,14 @@ static Value *expect_at_least_n_operands(Value *expr, int n) {
     if (count >= n)
         return operands;
 
-    error(expr->span, "expected at least %d operands, got %d", n, count);
+    error_at(expr->span, "expected at least %d operands, got %d", n, count);
 }
 
 static Value *expect_symbol(Value *expr) {
     if (expr->type == VALUE_SYMBOL)
         return expr;
 
-    error(expr->span, "expected a symbol");
+    error_at(expr->span, "expected a symbol");
 }
 
 static Value *expect_list_of_symbols(Value *expr) {
@@ -44,7 +44,7 @@ static Value *expect_list_of_symbols(Value *expr) {
     if (is_nil(tail))
         return expr;
 
-    error(expr->span, "expected a list of symbols");
+    error_at(expr->span, "expected a list of symbols");
 }
 
 
@@ -52,7 +52,7 @@ static Value *eval_symbol(Value *expr, Env *env) {
     Value *value = env_lookup(env, expr);
 
     if (value == NULL)
-        error(expr->span, "symbol not defined");
+        error_at(expr->span, "symbol not defined");
 
     return value;
 }
@@ -126,7 +126,7 @@ static Value *eval_call(Value *expr, Env *env) {
     switch (function->type) {
         case VALUE_BUILTIN: return function->builtin(arguments, expr);
         case VALUE_CLOSURE: return apply_closure(function->closure, arguments, expr);
-        default:            error(car(expr)->span, "not a valid function");
+        default:            error_at(car(expr)->span, "not a valid function");
     }
 }
 
