@@ -39,7 +39,8 @@ static Value *expect_cons(Value *argument, Value *operand) {
                operator expect_number(second(arguments), second(operands)); \
                                                                             \
         return make_number(result, NO_SPAN);                                \
-    }
+    }                                                                       \
+    static Value *builtin_##name(Value *arguments, Value *call_expr)
 
 BUILTIN_ARITHMETIC(add, +);
 BUILTIN_ARITHMETIC(subtract, -);
@@ -55,7 +56,8 @@ BUILTIN_ARITHMETIC(divide, /);
              operator expect_number(second(arguments), second(operands)); \
                                                                           \
         return make_boolean(result, NO_SPAN);                             \
-    }
+    }                                                                     \
+    static Value *builtin_##name(Value *arguments, Value *call_expr)
 
 BUILTIN_COMPARISON(equal, ==);
 BUILTIN_COMPARISON(less, <);
@@ -69,7 +71,8 @@ BUILTIN_COMPARISON(greater_or_equal, >=);
         expect_n_operands(call_expr, 1);                                    \
                                                                             \
         return make_boolean(first(arguments)->type == value_type, NO_SPAN); \
-    }
+    }                                                                       \
+    static Value *builtin_##name(Value *arguments, Value *call_expr)
 
 BUILTIN_TYPE_PREDICATE(is_number, VALUE_NUMBER);
 BUILTIN_TYPE_PREDICATE(is_boolean, VALUE_BOOLEAN);
