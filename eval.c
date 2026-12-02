@@ -62,9 +62,8 @@ static Value *eval_define(Value *expr, Env *env) {
 
     Value *symbol = expect_symbol(first(operands));
     Value *value = eval(second(operands), env);
-    env_define(env, symbol, value);
 
-    return value;
+    return env_define(env, symbol, value);
 }
 
 static Value *eval_lambda(Value *expr, Env *env) {

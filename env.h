@@ -16,7 +16,7 @@ typedef struct Env {
 
 Env *make_env(Env *parent);
 Value *env_lookup(Env *env, Value *symbol);
-void env_define(Env *env, Value *symbol, Value *value);
+Value *env_define(Env *env, Value *symbol, Value *value);
 void env_define_many(Env *env, Value *symbols, Value *values);
 
 #endif
