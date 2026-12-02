@@ -57,13 +57,34 @@ static Value *eval_symbol(Value *expr, Env *env) {
     return value;
 }
 
-static Value *eval_define(Value *expr, Env *env) {
+static Value *eval_define_variable(Value *expr, Env *env) {
     Value *operands = expect_n_operands(expr, 2);
 
-    Value *symbol = expect_symbol(first(operands));
+    Value *name = expect_symbol(first(operands));
     Value *value = eval(second(operands), env);
 
-    return env_define(env, symbol, value);
+    return env_define(env, name, value);
+}
+
+static Value *eval_define_function(Value *expr, Env *env) {
+    Value *operands = expect_at_least_n_operands(expr, 2);
+
+    Value *signature = expect_list_of_symbols(first(operands));
+    Value *name = first(signature);
+    Value *parameters = rest(signature);
+    Value *body = rest(operands);
+
+    return env_define(env, name, make_closure(env, parameters, body));
+}
+
+static Value *eval_define(Value *expr, Env *env) {
+    Value *operands = expect_at_least_n_operands(expr, 2);
+
+    switch (first(operands)->type) {
+        case VALUE_SYMBOL: return eval_define_variable(expr, env);
+        case VALUE_CONS:   return eval_define_function(expr, env);
+        default:           error_at(first(operands)->span, "expected a symbol or a function signature");
+    }
 }
 
 static Value *eval_lambda(Value *expr, Env *env) {
