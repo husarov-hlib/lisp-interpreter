@@ -11,6 +11,9 @@ run: main
 debug: main
 	ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 gdb -x gdbinit --args ./main $(FILE)
 
+test: main
+	./test.sh
+
 clean:
 	rm -f *.o *.d main
 
