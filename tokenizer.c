@@ -4,13 +4,8 @@
 #include "tokenizer.h"
 
 
-static const char WHITESPACE[] = " \t\r\n";
-static const char DELIMITERS[] = " \t\r\n()";
+static const char DELIMITERS[] = " \t\r\n();";
 
-
-static const char *skip_whitespace(const char *cursor) {
-    return cursor + strspn(cursor, WHITESPACE);
-}
 
 static Token scan_atom(const char *cursor) {
     Span atom = {
@@ -24,9 +19,12 @@ static Token scan_atom(const char *cursor) {
 }
 
 Token scan_token(const char *cursor) {
-    cursor = skip_whitespace(cursor);
-
     switch (*cursor) {
+        case ' ':
+        case '\t':
+        case '\r':
+        case '\n': return scan_token(cursor + 1);
+        case ';':  return scan_token(cursor + strcspn(cursor, "\n"));
         case '\0': return (Token) {TOKEN_EOF,         (Span) {cursor, 0}};
         case '(':  return (Token) {TOKEN_LEFT_PAREN,  (Span) {cursor, 1}};
         case ')':  return (Token) {TOKEN_RIGHT_PAREN, (Span) {cursor, 1}};
