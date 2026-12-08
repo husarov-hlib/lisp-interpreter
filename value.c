@@ -132,7 +132,7 @@ void print_value(Value *value) {
             printf("%.*s", value->span.length, value->span.start);
             break;
         case VALUE_NIL:
-            printf("nil");
+            printf("()");
             break;
         case VALUE_CONS:
             printf("(");
