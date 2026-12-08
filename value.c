@@ -140,7 +140,11 @@ void print_value(Value *value) {
         case VALUE_CONS:
             printf("("); print_cons(value); printf(")");
             break;
-        default:
-            printf("unprintable");
+        case VALUE_CLOSURE:
+            printf("#<closure "); print_value(value->closure.parameters); printf(">");
+            break;
+        case VALUE_BUILTIN:
+            printf("#<builtin>");
+            break;
     }
 }
