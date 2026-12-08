@@ -111,12 +111,15 @@ bool is_truthy(Value *value) {
 }
 
 
-static void print_many_values(Value *list) {
-    print_value(car(list));
+static void print_cons(Value *value) {
+    print_value(car(value));
 
-    if (!is_nil(cdr(list))) {
+    if (is_cons(cdr(value))) {
         printf(" ");
-        print_many_values(cdr(list));
+        print_cons(cdr(value));
+    } else if (!is_nil(cdr(value))) {
+        printf(" . ");
+        print_value(cdr(value));
     }
 }
 
@@ -135,9 +138,7 @@ void print_value(Value *value) {
             printf("()");
             break;
         case VALUE_CONS:
-            printf("(");
-            print_many_values(value);
-            printf(")");
+            printf("("); print_cons(value); printf(")");
             break;
         default:
             printf("unprintable");
