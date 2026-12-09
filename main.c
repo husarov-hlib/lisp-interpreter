@@ -11,7 +11,7 @@ static char *read_file(const char *path) {
 
     if (file == NULL) {
         perror(path);
-        exit(EXIT_FAILURE);
+        exit(1);
     }
 
     fseek(file, 0, SEEK_END);
@@ -30,12 +30,12 @@ static char *read_file(const char *path) {
 int main(int argc, char **argv) {
     if (argc != 2) {
         fprintf(stderr, "usage: %s <file>\n", argv[0]);
-        return EXIT_FAILURE;
+        return 1;
     }
 
     source = read_file(argv[1]);
 
     eval_program(parse_program(source));
 
-    return EXIT_SUCCESS;
+    return 0;
 }

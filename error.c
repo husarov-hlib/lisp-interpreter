@@ -53,5 +53,5 @@ noreturn void error_at(Span span, const char *format, ...) {
     print_repeated('^', span.length);
     putc('\n', stderr);
 
-    exit(EXIT_FAILURE);
+    exit(1);
 }
