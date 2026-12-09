@@ -36,7 +36,7 @@ static inline Span span_cover(Span first, Span last) {
     return span_between(first.start, span_end(last));
 }
 
-static inline Span span_from_string(const char *string) {
+static inline Span string_to_span(const char *string) {
     return (Span) {
         .start = string,
         .length = (int) strlen(string)
@@ -49,7 +49,7 @@ static inline bool span_equals(Span s1, Span s2) {
 }
 
 static inline bool span_equals_string(Span span, const char *string) {
-    return span_equals(span, span_from_string(string));
+    return span_equals(span, string_to_span(string));
 }
 
 #endif

@@ -132,7 +132,7 @@ static Value *builtin_list(Value *arguments, Value *call_expr) {
 
 
 static void define_builtin(Env *env, const char *name, Builtin *builtin) {
-    env_define(env, make_symbol(span_from_string(name)), make_builtin(builtin));
+    env_define(env, make_symbol(string_to_span(name)), make_builtin(builtin));
 }
 
 void define_builtins(Env *env) {
