@@ -61,21 +61,21 @@ static Value *eval_symbol(Value *expr, Env *env) {
 static Value *eval_define_variable(Value *expr, Env *env) {
     Value *operands = expect_n_operands(expr, 2);
 
-    Value *name = expect_symbol(first(operands));
+    Value *variable = expect_symbol(first(operands));
     Value *value = eval(second(operands), env);
 
-    return env_define(env, name, value);
+    return env_define(env, variable, value);
 }
 
 static Value *eval_define_function(Value *expr, Env *env) {
     Value *operands = expect_at_least_n_operands(expr, 2);
 
     Value *signature = expect_list_of_symbols(first(operands));
-    Value *name = first(signature);
+    Value *variable = first(signature);
     Value *parameters = rest(signature);
     Value *body = rest(operands);
 
-    return env_define(env, name, make_closure(env, parameters, body));
+    return env_define(env, variable, make_closure(env, parameters, body));
 }
 
 static Value *eval_define(Value *expr, Env *env) {

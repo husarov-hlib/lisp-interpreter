@@ -4,7 +4,7 @@
 #include "value.h"
 
 typedef struct Binding {
-    Value *symbol;
+    Value *variable;
     Value *value;
     struct Binding *next;
 } Binding;
@@ -15,8 +15,8 @@ typedef struct Env {
 } Env;
 
 Env *make_env(Env *parent);
-Value *env_lookup(Env *env, Value *symbol);
-Value *env_define(Env *env, Value *symbol, Value *value);
-void env_define_many(Env *env, Value *symbols, Value *values);
+Value *env_lookup(Env *env, Value *variable);
+Value *env_define(Env *env, Value *variable, Value *value);
+void env_define_many(Env *env, Value *variables, Value *values);
 
 #endif

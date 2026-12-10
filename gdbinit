@@ -18,7 +18,7 @@ define pe
     while $frame
         set $binding = $frame->bindings
         while $binding
-            call print_value($binding->symbol)
+            call print_value($binding->variable)
             call (void) printf(" = ")
             pv $binding->value
             set $binding = $binding->next

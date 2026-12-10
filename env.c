@@ -13,18 +13,18 @@ Env *make_env(Env *parent) {
     return env;
 }
 
-Value *env_lookup(Env *env, Value *symbol) {
+Value *env_lookup(Env *env, Value *variable) {
     for (Env *frame = env; frame != NULL; frame = frame->parent)
         for (Binding *binding = frame->bindings; binding != NULL; binding = binding->next)
-            if (binding->symbol->symbol == symbol->symbol)
+            if (binding->variable->symbol == variable->symbol)
                 return binding->value;
 
     return NULL;
 }
 
-Value *env_define(Env *env, Value *symbol, Value *value) {
+Value *env_define(Env *env, Value *variable, Value *value) {
     Binding *binding = malloc(sizeof(Binding));
-    binding->symbol = symbol;
+    binding->variable = variable;
     binding->value = value;
     binding->next = env->bindings;
 
@@ -33,9 +33,9 @@ Value *env_define(Env *env, Value *symbol, Value *value) {
     return value;
 }
 
-void env_define_many(Env *env, Value *symbols, Value *values) {
-    assert(length(symbols) == length(values));
+void env_define_many(Env *env, Value *variables, Value *values) {
+    assert(length(variables) == length(values));
 
-    for (; !is_nil(symbols); symbols = cdr(symbols), values = cdr(values))
-        env_define(env, car(symbols), car(values));
+    for (; !is_nil(variables); variables = cdr(variables), values = cdr(values))
+        env_define(env, car(variables), car(values));
 }
