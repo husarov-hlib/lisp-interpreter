@@ -2,7 +2,6 @@
 #include <stdlib.h>
 
 #include "env.h"
-#include "span.h"
 #include "value.h"
 
 
@@ -18,7 +17,7 @@ Env *make_env(Env *parent) {
 Value *env_lookup(Env *env, Value *symbol) {
     for (Env *frame = env; frame != NULL; frame = frame->parent)
         for (Binding *binding = frame->bindings; binding != NULL; binding = binding->next)
-            if (span_equals(binding->symbol->span, symbol->span))
+            if (binding->symbol->symbol == symbol->symbol)
                 return binding->value;
 
     return NULL;

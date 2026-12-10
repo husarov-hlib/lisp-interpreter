@@ -3,6 +3,7 @@
 #include "builtin.h"
 #include "env.h"
 #include "error.h"
+#include "intern.h"
 #include "value.h"
 
 
@@ -132,7 +133,7 @@ static Value *builtin_list(Value *arguments, Value *call_expr) {
 
 
 static void define_builtin(Env *env, const char *name, Builtin *builtin) {
-    env_define(env, make_symbol(string_to_span(name)), make_builtin(builtin));
+    env_define(env, make_symbol(intern_string(name), NO_SPAN), make_builtin(builtin));
 }
 
 void define_builtins(Env *env) {

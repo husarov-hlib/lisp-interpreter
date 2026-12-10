@@ -5,7 +5,7 @@ define pv
 end
 
 define ps
-    set $value = env_lookup($arg0, make_symbol(span_from_string("$arg1")))
+    set $value = env_lookup($arg0, make_symbol(intern_string("$arg1"), NO_SPAN))
     if $value
         pv $value
     else

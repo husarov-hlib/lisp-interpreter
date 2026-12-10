@@ -27,8 +27,11 @@ Value *make_boolean(bool boolean, Span span) {
     return value;
 }
 
-Value *make_symbol(Span span) {
-    return make_value(VALUE_SYMBOL, span);
+Value *make_symbol(const char *symbol, Span span) {
+    Value *value = make_value(VALUE_SYMBOL, span);
+    value->symbol = symbol;
+
+    return value;
 }
 
 Value *make_closure(Env *env, Value *parameters, Value *body) {
@@ -132,7 +135,7 @@ void print_value(Value *value) {
             printf("%s", value->boolean ? "#t" : "#f");
             break;
         case VALUE_SYMBOL:
-            printf("%.*s", value->span.length, value->span.start);
+            printf("%s", value->symbol);
             break;
         case VALUE_NIL:
             printf("()");

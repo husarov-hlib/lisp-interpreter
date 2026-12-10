@@ -2,11 +2,12 @@
 #include "env.h"
 #include "error.h"
 #include "eval.h"
+#include "intern.h"
 #include "value.h"
 
 
 static bool is_keyword(Value *value, const char *keyword) {
-    return value->type == VALUE_SYMBOL && span_equals_string(value->span, keyword);
+    return value->type == VALUE_SYMBOL && value->symbol == intern_string(keyword);
 }
 
 static Value *expect_n_operands(Value *expr, int n) {
