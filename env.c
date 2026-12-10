@@ -7,7 +7,6 @@
 
 Env *make_env(Env *parent) {
     Env *env = malloc(sizeof(Env));
-
     env->parent = parent;
     env->bindings = NULL;
 
@@ -25,7 +24,6 @@ Value *env_lookup(Env *env, Value *symbol) {
 
 Value *env_define(Env *env, Value *symbol, Value *value) {
     Binding *binding = malloc(sizeof(Binding));
-
     binding->symbol = symbol;
     binding->value = value;
     binding->next = env->bindings;
