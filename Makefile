@@ -1,5 +1,5 @@
 WARNINGS := -Wall -Wextra -Wpedantic -Wshadow -Wwrite-strings -Wstrict-prototypes -Wmissing-prototypes -Wformat=2 -Wundef -Wimplicit-fallthrough
-CFLAGS := -std=c11 $(WARNINGS) -g -fsanitize=address,undefined -MMD -MP
+CFLAGS := -std=c23 $(WARNINGS) -g -fsanitize=address,undefined -MMD -MP
 OBJECTS := $(patsubst %.c,%.o,$(wildcard *.c))
 
 main: $(OBJECTS)
