@@ -6,8 +6,24 @@
 #include "value.h"
 
 
+static const char *keyword_define;
+static const char *keyword_lambda;
+static const char *keyword_if;
+static const char *keyword_quote;
+static const char *keyword_begin;
+
+
+static void intern_keywords() {
+    keyword_define = intern_string("define");
+    keyword_lambda = intern_string("lambda");
+    keyword_if     = intern_string("if");
+    keyword_quote  = intern_string("quote");
+    keyword_begin  = intern_string("begin");
+}
+
+
 static bool is_keyword(Value *value, const char *keyword) {
-    return value->type == VALUE_SYMBOL && value->symbol == intern_string(keyword);
+    return value->type == VALUE_SYMBOL && value->symbol == keyword;
 }
 
 static Value *expect_n_operands(Value *expr, int n) {
@@ -154,12 +170,12 @@ static Value *eval_call(Value *expr, Env *env) {
 static Value *eval_form(Value *expr, Env *env) {
     Value *operator = car(expr);
 
-    return is_keyword(operator, "define") ? eval_define(expr, env)
-         : is_keyword(operator, "lambda") ? eval_lambda(expr, env)
-         : is_keyword(operator, "if")     ? eval_if(expr, env)
-         : is_keyword(operator, "quote")  ? eval_quote(expr)
-         : is_keyword(operator, "begin")  ? eval_sequence(cdr(expr), env)
-                                          : eval_call(expr, env);
+    return is_keyword(operator, keyword_define) ? eval_define(expr, env)
+         : is_keyword(operator, keyword_lambda) ? eval_lambda(expr, env)
+         : is_keyword(operator, keyword_if)     ? eval_if(expr, env)
+         : is_keyword(operator, keyword_quote)  ? eval_quote(expr)
+         : is_keyword(operator, keyword_begin)  ? eval_sequence(cdr(expr), env)
+                                                : eval_call(expr, env);
 }
 
 Value *eval(Value *expr, Env *env) {
@@ -173,6 +189,7 @@ Value *eval(Value *expr, Env *env) {
 void eval_program(Value *program) {
     Env *env = make_env(NULL);
     define_builtins(env);
+    intern_keywords();
 
     for (Value *rest = program; !is_nil(rest); rest = cdr(rest))
         eval(car(rest), env);
