@@ -9,6 +9,8 @@
 static const char *keyword_define;
 static const char *keyword_lambda;
 static const char *keyword_if;
+static const char *keyword_and;
+static const char *keyword_or;
 static const char *keyword_quote;
 static const char *keyword_begin;
 
@@ -17,6 +19,8 @@ static void intern_keywords() {
     keyword_define = intern_string("define");
     keyword_lambda = intern_string("lambda");
     keyword_if     = intern_string("if");
+    keyword_and    = intern_string("and");
+    keyword_or     = intern_string("or");
     keyword_quote  = intern_string("quote");
     keyword_begin  = intern_string("begin");
 }
@@ -122,6 +126,20 @@ static Value *eval_if(Value *expr, Env *env) {
                            : eval(third(operands), env);
 }
 
+static Value *eval_and(Value *expr, Env *env) {
+    Value *operands = expect_n_operands(expr, 2);
+
+    return is_truthy(eval(first(operands), env)) ? eval(second(operands), env)
+                                                 : make_boolean(false, NO_SPAN);
+}
+
+static Value *eval_or(Value *expr, Env *env) {
+    Value *operands = expect_n_operands(expr, 2);
+
+    Value *value = eval(first(operands), env);
+    return is_truthy(value) ? value : eval(second(operands), env);
+}
+
 static Value *eval_quote(Value *expr) {
     Value *operands = expect_n_operands(expr, 1);
 
@@ -173,6 +191,8 @@ static Value *eval_form(Value *expr, Env *env) {
     return is_keyword(operator, keyword_define) ? eval_define(expr, env)
          : is_keyword(operator, keyword_lambda) ? eval_lambda(expr, env)
          : is_keyword(operator, keyword_if)     ? eval_if(expr, env)
+         : is_keyword(operator, keyword_and)    ? eval_and(expr, env)
+         : is_keyword(operator, keyword_or)     ? eval_or(expr, env)
          : is_keyword(operator, keyword_quote)  ? eval_quote(expr)
          : is_keyword(operator, keyword_begin)  ? eval_sequence(cdr(expr), env)
                                                 : eval_call(expr, env);
