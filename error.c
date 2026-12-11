@@ -36,6 +36,8 @@ static void print_repeated(char c, int count) {
 noreturn void error_at(Span span, const char *format, ...) {
     va_list arguments;
 
+    fflush(stdout);
+
     va_start(arguments, format);
     fprintf(stderr, "error: ");
     vfprintf(stderr, format, arguments);
