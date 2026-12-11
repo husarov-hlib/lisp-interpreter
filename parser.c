@@ -85,9 +85,9 @@ static Value *parse_many_values(Parser *parser) {
     if (value == NULL)
         return nil(empty_span_at(parser->cursor));
 
-    Value *rest = parse_many_values(parser);
+    Value *values = parse_many_values(parser);
 
-    return cons(value, rest, span_cover(value->span, rest->span));
+    return cons(value, values, span_cover(value->span, values->span));
 }
 
 Value *parse_program(const char *source) {

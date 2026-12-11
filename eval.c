@@ -160,9 +160,9 @@ static Value *eval_each(Value *list, Env *env) {
         return nil(NO_SPAN);
 
     Value *value = eval(car(list), env);
-    Value *rest = eval_each(cdr(list), env);
+    Value *values = eval_each(cdr(list), env);
 
-    return cons(value, rest, NO_SPAN);
+    return cons(value, values, NO_SPAN);
 }
 
 static Value *apply_closure(Closure closure, Value *arguments, Value *call_expr) {
@@ -211,6 +211,6 @@ void eval_program(Value *program) {
     define_builtins(env);
     intern_keywords();
 
-    for (Value *rest = program; !is_nil(rest); rest = cdr(rest))
-        eval(car(rest), env);
+    for (; !is_nil(program); program = cdr(program))
+        eval(car(program), env);
 }
