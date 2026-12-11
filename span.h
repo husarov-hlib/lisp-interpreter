@@ -47,9 +47,9 @@ static inline char *span_to_string(Span span) {
     return strndup(span.start, span.length);
 }
 
-static inline bool span_equals(Span s1, Span s2) {
-    return s1.length == s2.length
-        && strncmp(s1.start, s2.start, s1.length) == 0;
+static inline bool span_equals(Span a, Span b) {
+    return a.length == b.length
+        && strncmp(a.start, b.start, a.length) == 0;
 }
 
 static inline bool span_equals_string(Span span, const char *string) {
