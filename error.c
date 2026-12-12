@@ -1,3 +1,4 @@
+#include <assert.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,21 +9,20 @@
 #include "span.h"
 
 
-const char *source;
-
-
-static int count_lines(const char *cursor) {
+static int count_lines(Span span) {
     int lines = 1;
 
-    for (const char *c = source; c < cursor; c++)
+    for (const char *c = span.source->text; c < span.start; c++)
         if (*c == '\n')
             lines++;
 
     return lines;
 }
 
-static const char *find_line_start(const char *cursor) {
-    while (cursor > source && cursor[-1] != '\n')
+static const char *find_line_start(Span span) {
+    const char *cursor = span.start;
+
+    while (cursor > span.source->text && cursor[-1] != '\n')
         cursor--;
 
     return cursor;
@@ -34,6 +34,8 @@ static void print_repeated(char c, int count) {
 }
 
 noreturn void error_at(Span span, const char *format, ...) {
+    assert(span.source != NULL);
+
     va_list arguments;
 
     fflush(stdout);
@@ -44,8 +46,8 @@ noreturn void error_at(Span span, const char *format, ...) {
     putc('\n', stderr);
     va_end(arguments);
 
-    int line_number = count_lines(span.start);
-    const char *line_start = find_line_start(span.start);
+    int line_number = count_lines(span);
+    const char *line_start = find_line_start(span);
     int line_length = strcspn(line_start, "\n");
 
     fprintf(stderr, "%3d | %.*s\n", line_number, line_length, line_start);

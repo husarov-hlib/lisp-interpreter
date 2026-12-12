@@ -9,6 +9,7 @@
 
 
 typedef struct {
+    const Source *source;
     const char *cursor;
 } Parser;
 
@@ -17,11 +18,11 @@ static Value *parse_many_values(Parser *parser);
 
 
 static Token peek_token(Parser *parser) {
-    return scan_token(parser->cursor);
+    return scan_token(parser->source, parser->cursor);
 }
 
 static Token next_token(Parser *parser) {
-    Token token = scan_token(parser->cursor);
+    Token token = scan_token(parser->source, parser->cursor);
     parser->cursor = span_end(token.span);
 
     return token;
@@ -83,15 +84,18 @@ static Value *parse_many_values(Parser *parser) {
     Value *value = parse_value(parser);
 
     if (value == NULL)
-        return nil(empty_span_at(parser->cursor));
+        return nil(empty_span_at(parser->source, parser->cursor));
 
     Value *values = parse_many_values(parser);
 
     return cons(value, values, span_cover(value->span, values->span));
 }
 
-Value *parse_program(const char *source) {
-    Parser parser = {.cursor = source};
+Value *parse_program(const Source *source) {
+    Parser parser = {
+        .source = source,
+        .cursor = source->text
+    };
 
     Value *program = parse_many_values(&parser);
     expect_token(&parser, TOKEN_EOF);

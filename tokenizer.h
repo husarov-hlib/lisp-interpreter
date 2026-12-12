@@ -15,6 +15,6 @@ typedef struct {
     Span span;
 } Token;
 
-Token scan_token(const char *cursor);
+Token scan_token(const Source *source, const char *cursor);
 
 #endif

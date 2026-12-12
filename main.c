@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "error.h"
 #include "eval.h"
 #include "parser.h"
 
@@ -33,9 +32,12 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    source = read_file(argv[1]);
+    Source source = {
+        .name = argv[1],
+        .text = read_file(argv[1])
+    };
 
-    eval_program(parse_program(source));
+    eval_program(parse_program(&source));
 
     return 0;
 }
