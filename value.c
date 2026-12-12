@@ -27,6 +27,13 @@ Value *make_boolean(bool boolean, Span span) {
     return value;
 }
 
+Value *make_string(const char *string, Span span) {
+    Value *value = make_value(VALUE_STRING, span);
+    value->string = string;
+
+    return value;
+}
+
 Value *make_symbol(const char *symbol, Span span) {
     Value *value = make_value(VALUE_SYMBOL, span);
     value->symbol = symbol;
@@ -133,6 +140,9 @@ void print_value(Value *value) {
             break;
         case VALUE_BOOLEAN:
             printf("%s", value->boolean ? "#t" : "#f");
+            break;
+        case VALUE_STRING:
+            printf("%s", value->string);
             break;
         case VALUE_SYMBOL:
             printf("%s", value->symbol);

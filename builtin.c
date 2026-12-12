@@ -77,6 +77,7 @@ BUILTIN_COMPARISON(greater_or_equal, >=);
 
 BUILTIN_TYPE_PREDICATE(is_number, VALUE_NUMBER);
 BUILTIN_TYPE_PREDICATE(is_boolean, VALUE_BOOLEAN);
+BUILTIN_TYPE_PREDICATE(is_string, VALUE_STRING);
 BUILTIN_TYPE_PREDICATE(is_symbol, VALUE_SYMBOL);
 BUILTIN_TYPE_PREDICATE(is_pair, VALUE_CONS);
 BUILTIN_TYPE_PREDICATE(is_null, VALUE_NIL);
@@ -150,6 +151,7 @@ void define_builtins(Env *env) {
 
     define_builtin(env, "number?", builtin_is_number);
     define_builtin(env, "boolean?", builtin_is_boolean);
+    define_builtin(env, "string?", builtin_is_string);
     define_builtin(env, "symbol?", builtin_is_symbol);
     define_builtin(env, "pair?", builtin_is_pair);
     define_builtin(env, "null?", builtin_is_null);

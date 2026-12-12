@@ -19,6 +19,7 @@ typedef Value *Builtin(Value *arguments, Value *call_expr);
 typedef enum {
     VALUE_NUMBER,
     VALUE_BOOLEAN,
+    VALUE_STRING,
     VALUE_SYMBOL,
     VALUE_CLOSURE,
     VALUE_BUILTIN,
@@ -32,6 +33,7 @@ typedef struct Value {
     union {
         double number;
         bool boolean;
+        const char *string;
         const char *symbol;
         Closure closure;
         Builtin *builtin;
@@ -41,6 +43,7 @@ typedef struct Value {
 
 Value *make_number(double number, Span span);
 Value *make_boolean(bool boolean, Span span);
+Value *make_string(const char *string, Span span);
 Value *make_symbol(const char *symbol, Span span);
 Value *make_closure(Env *env, Value *parameters, Value *body);
 Value *make_builtin(Builtin *builtin);
