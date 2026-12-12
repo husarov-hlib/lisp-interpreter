@@ -11,6 +11,9 @@
 (displayln #t)                      ; => #t
 (displayln #f)                      ; => #f
 
+;; strings
+(displayln "hello world")           ; => hello world
+
 ;; lists
 (displayln (list))                  ; => ()
 (displayln (list 1 2 3))            ; => (1 2 3)
