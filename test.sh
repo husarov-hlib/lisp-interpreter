@@ -10,27 +10,34 @@ reset=$'\033[0m'
 passed=0
 total=0
 
-for file in tests/*.scm; do
-    expected=$(sed -n 's/^.*; => //p' "${file}")
-    got=$(./main "${file}" 2>&1)
+check() {
+    local name=$1
+    local source=$2
+    local expected=$(sed -n 's/^.*; => //p' <<< "${source}")
+    local got=$(./main <(echo "${source}") 2>&1)
 
+    ((++total))
     if [[ "${got}" == "${expected}" ]]; then
-        echo "${green}✓${reset} ${file}"
-        ((passed++))
+        echo "${green}✓${reset} ${name}"
+        ((++passed))
     else
-        echo "${red}✗${reset} ${file}"
+        echo "${red}✗${reset} ${name}"
         diff --unchanged-line-format= \
              --old-line-format="  ${dim}expected:${reset} %L" \
              --new-line-format="  ${dim}got:${reset}      %L" \
              <(echo "${expected}") <(echo "${got}")
     fi
-    ((total++))
+}
+
+for file in tests/*.scm; do
+    check "${file}" "$(< "${file}")"
 done
 
-if ((passed == total)); then
-    echo "[${green}${passed}/${total}${reset}]"
-    exit 0
-else
-    echo "[${red}${passed}/${total}${reset}]"
-    exit 1
-fi
+block=0
+while IFS= read -r -d '' source; do
+    check "README.md ($((++block)))" "${source}"
+done < <(awk -v RS='```' 'sub(/^scheme\n/, "") { printf "%s%c", $0, 0 }' README.md)
+
+((passed == total)) && color=${green} || color=${red}
+echo "[${color}${passed}/${total}${reset}]"
+exit $((passed != total))
