@@ -1,8 +1,12 @@
 # lisp-interpreter
 
+[![test](https://github.com/husarov-hlib/lisp-interpreter/actions/workflows/test.yml/badge.svg)](https://github.com/husarov-hlib/lisp-interpreter/actions/workflows/test.yml)
+
 A small Scheme-like Lisp interpreter written from scratch in C.
 
 ## Examples
+
+Every example is checked by `make test` in CI.
 
 ### Fibonacci
 
