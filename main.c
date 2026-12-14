@@ -5,6 +5,13 @@
 #include "parser.h"
 
 
+const char *__asan_default_options();
+
+const char *__asan_default_options() {
+    return "detect_leaks=0";
+}
+
+
 static char *read_file(const char *path) {
     FILE *file = fopen(path, "rb");
 

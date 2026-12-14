@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-export ASAN_OPTIONS=detect_leaks=0
-
 green=$'\033[1;92m'
 red=$'\033[1;91m'
 dim=$'\033[2m'
