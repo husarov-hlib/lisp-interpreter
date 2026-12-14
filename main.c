@@ -13,13 +13,22 @@ static char *read_file(const char *path) {
         exit(1);
     }
 
-    fseek(file, 0, SEEK_END);
-    long size = ftell(file);
-    rewind(file);
+    char *text = NULL;
+    size_t length = 0;
+    size_t capacity = 2048;
 
-    char *text = malloc(size + 1);
-    fread(text, 1, size, file);
-    text[size] = '\0';
+    do {
+        capacity *= 2;
+        text = realloc(text, capacity);
+        length += fread(text + length, 1, capacity - length, file);
+    } while (length == capacity);
+
+    text[length] = '\0';
+
+    if (ferror(file)) {
+        perror(path);
+        exit(1);
+    }
 
     fclose(file);
 
