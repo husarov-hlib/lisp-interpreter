@@ -4,10 +4,14 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        cc: [gcc-14, clang]
+        include:
+          - { os: ubuntu-latest, cc: gcc }
+          - { os: ubuntu-latest, cc: clang }
+          - { os: macos-latest,  cc: clang }
     steps:
       - uses: actions/checkout@v7
+      - run: ${{ matrix.cc }} --version
       - run: make test CC=${{ matrix.cc }}
